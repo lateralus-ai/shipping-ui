@@ -14,7 +14,22 @@ const toTailwindFontSize = (
     },
   ] as const;
 
+/**
+ * The layout breakpoints, stated rather than inherited: the same values as
+ * Tailwind's defaults, so `sm:`/`md:`/`lg:` do not move, but readable by a
+ * consumer that has to decide in script what a variant decides in CSS
+ * (`theme.screens.md` → a `matchMedia` query).
+ */
+export const screens = {
+  sm: "640px",
+  md: "768px",
+  lg: "1024px",
+  xl: "1280px",
+  "2xl": "1536px",
+} as const;
+
 export const theme = {
+  screens,
   fontFamily: {
     heading: ['"TRY Vesterbro"', "Libre Baskerville", "Georgia", "serif"],
     sans: ['"Matter-TRIAL"', "DM Sans", "system-ui", "sans-serif"],

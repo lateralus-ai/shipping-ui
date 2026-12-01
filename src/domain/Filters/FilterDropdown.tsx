@@ -5,6 +5,7 @@ import {
   type ReactNode,
 } from "react";
 import * as Popover from "@radix-ui/react-popover";
+import { MENU_SHEET_CLASS } from "../../primitives/menuSheet";
 import { cn } from "../../utils/cn";
 import { ChevronIcon } from "../../icons/ChevronIcon";
 import { Switch } from "../../primitives/Switch";
@@ -254,7 +255,16 @@ export type FilterDropdownProps = {
 const scrollClass = "py-2 overflow-y-auto overscroll-y-contain flex-1 min-h-0";
 
 const rowClass =
-  "w-full flex items-center justify-between gap-4 px-4 py-2 text-left transition-colors hover:bg-grey-50";
+  "w-full flex items-center justify-between gap-4 px-4 py-2 text-left transition-colors hover:bg-grey-50 max-md:min-h-12";
+
+/*
+ * On a phone the popover is a bottom sheet (`menuSheet.ts`), its two panels
+ * stacked full width — the categories, then the open category's options
+ * under them — rather than side by side. The panels drop their own frames
+ * there: the sheet is the one surface.
+ */
+const sheetPanelClass =
+  "max-md:w-full max-md:min-w-0 max-md:max-w-none max-md:max-h-none max-md:rounded-none max-md:border-0 max-md:shadow-none";
 
 /**
  * Filters trigger + popover. First panel supports hybrid rows: submenus,
@@ -304,6 +314,8 @@ export function FilterDropdown({
     submenuOpensLeft
       ? "rounded-l-lg rounded-r-none border-r-0"
       : "rounded-r-lg rounded-l-none border-l-0",
+    sheetPanelClass,
+    "max-md:order-2 max-md:border-t max-md:border-divider-primary",
   );
 
   const categoryPanelClass = cn(
@@ -313,6 +325,7 @@ export function FilterDropdown({
         ? "rounded-r-lg rounded-l-none"
         : "rounded-l-lg rounded-r-none"
       : "rounded-lg",
+    sheetPanelClass,
   );
 
   const renderOptionButtons = (
@@ -630,6 +643,8 @@ export function FilterDropdown({
             zIndexClass,
             // `group` so the panels below can see which way this flipped.
             "group w-auto border-0 bg-transparent p-0 shadow-none outline-none",
+            MENU_SHEET_CLASS,
+            "max-md:border-t max-md:border-divider-primary max-md:bg-background-primary",
           )}
         >
           {/*
@@ -643,7 +658,7 @@ export function FilterDropdown({
             belonging to nothing. `data-side` is Radix's own answer for which
             way it went, so the flip and the alignment cannot disagree.
           */}
-          <div className="flex items-start gap-0 group-data-[side=top]:items-end">
+          <div className="flex items-start gap-0 group-data-[side=top]:items-end max-md:flex-col max-md:items-stretch max-md:group-data-[side=top]:items-stretch">
             {submenuOpensLeft ? (
               <>
                 {submenuPanel}

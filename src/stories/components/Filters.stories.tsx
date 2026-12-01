@@ -10,3 +10,9 @@ export default meta;
 type Story = StoryObj;
 export const Canvas: Story = { render: () => <FiltersCanvas /> };
 
+
+/** Below `md` the filter popover is a bottom sheet, its panels stacked. */
+export const Phone: Story = {
+  render: () => <FiltersCanvas />,
+  parameters: { viewport: { defaultViewport: "mobile2" } },
+};
