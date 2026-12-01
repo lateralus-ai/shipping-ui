@@ -186,6 +186,10 @@
     inset: auto 0 0 0 !important;
     transform: none !important;
     min-width: 0 !important;
+    /* Radix also sets `will-change: transform`, which makes the wrapper the
+       containing block of its fixed `::before`: the backdrop covered only
+       the sheet's own box, and the page above it stayed undimmed. */
+    will-change: auto !important;
   }
   [data-radix-popper-content-wrapper]:has(> .sui-menu-sheet)::before {
     content: "";
