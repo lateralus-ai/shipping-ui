@@ -54,10 +54,14 @@ function PageHeaderRoot({
       className={cn(
         "flex w-full shrink-0 items-center justify-between gap-4",
         "min-h-10",
+        // A phone: the title takes its own width first and the actions wrap
+        // under it when both do not fit, rather than squeezing the title to
+        // a column of single letters beside them.
+        "max-sm:flex-wrap max-sm:gap-y-3",
         className,
       )}
     >
-      <div className="flex min-w-0 flex-1 items-center gap-2">
+      <div className="flex min-w-0 flex-1 items-center gap-2 max-sm:basis-auto">
         {icon != null && (
           <span className="inline-flex size-6 shrink-0 items-center justify-center [&>svg]:size-6">
             {icon}

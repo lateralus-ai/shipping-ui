@@ -1,4 +1,4 @@
-import { extendTailwindMerge } from "tailwind-merge";
+import { extendTailwindMerge, validators } from "tailwind-merge";
 import { type ClassValue, clsx } from "clsx";
 
 /**
@@ -25,6 +25,15 @@ const fontSizeTokens = [
 const twMerge = extendTailwindMerge({
   classGroups: {
     "font-size": [{ text: [...fontSizeTokens] }],
+    // Tailwind 3.4's `size-*` (width and height at once), which
+    // tailwind-merge 1.x predates: unknown to it, a caller's `size-11` and a
+    // component's own `size-8` were both kept, and whichever the stylesheet
+    // emitted later won — the component's, so `IconButton` ignored every
+    // size it was given.
+    size: [{ size: ["auto", "px", "full", "min", "max", "fit", validators.isLength, validators.isArbitraryValue] }],
+  },
+  conflictingClassGroups: {
+    size: ["w", "h"],
   },
 });
 
