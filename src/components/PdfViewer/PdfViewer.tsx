@@ -1,4 +1,4 @@
-import { Document, Page, pdfjs } from "react-pdf";
+import { Document, type DocumentProps, Page, pdfjs } from "react-pdf";
 import { ModalPanel } from "../ModalPanel";
 import { IconButton } from "../../primitives/IconButton";
 import { ChevronIcon, MinusIcon, PlusIcon, ExpandIcon } from "../../icons";
@@ -48,6 +48,12 @@ type PdfViewerProps = React.HTMLProps<HTMLDivElement> & {
   /** 1-based page to open on; applied again whenever `src` or `initialPage` changes. */
   initialPage?: number;
   onOpen?: (event: ReactMouseEvent<HTMLButtonElement>) => void;
+  /**
+   * pdf.js options from the host, which owns pdfjs-dist and its assets, e.g.
+   * `wasmUrl` (without it JPEG 2000 scans draw blank) and `standardFontDataUrl`.
+   * Pass a stable object: react-pdf reloads the document when it changes.
+   */
+  options?: DocumentProps["options"];
 };
 
 // Fallback until react-pdf reports the real page size (US Letter, in PDF points).
@@ -87,6 +93,7 @@ export const PdfViewer = ({
   className,
   initialPage = 1,
   onOpen,
+  options,
 }: PdfViewerProps) => {
   const [zoom, zoomActions] = useZoom();
   const [rotation, rotationActions] = useRotation();
@@ -157,6 +164,7 @@ export const PdfViewer = ({
               externalLinkRel="noopener noreferrer"
               externalLinkTarget="_blank"
               file={src}
+              options={options}
               onLoadSuccess={({ numPages }) => pageActions.setTotalPages(numPages)}
               onItemClick={({ pageNumber }) => pageActions.goToPage(pageNumber)}
               scale={scale}
