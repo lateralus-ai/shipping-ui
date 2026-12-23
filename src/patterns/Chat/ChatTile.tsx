@@ -29,7 +29,7 @@ export const ChatTile = ({
     <div className="min-w-0 flex-1">
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-caption-1-em text-display-on-light-primary">{title}</span>
-        <span className="shrink-0 text-footnote text-display-on-light-quaternary">{timestamp}</span>
+        <span className="shrink-0 text-footnote text-display-on-light-tertiary">{timestamp}</span>
       </div>
       <p className="mt-0.5 line-clamp-2 text-caption-2 text-display-on-light-secondary">
         {preview}
