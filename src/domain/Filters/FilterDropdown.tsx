@@ -310,21 +310,21 @@ export function FilterDropdown({
   const resetNav = () => setNavPath([]);
 
   const submenuPanelClass = cn(
-    "bg-background-primary max-h-[min(28rem,calc(100dvh-8rem))] min-w-[200px] max-w-[min(28rem,calc(100vw-2rem))] flex flex-col overflow-hidden border border-divider-primary shadow-raise1",
+    "bg-background-primary max-h-[min(28rem,calc(100dvh-8rem))] min-w-[200px] max-w-[min(28rem,calc(100vw-2rem))] flex flex-col overflow-hidden border border-divider-primary shadow-raise2",
     submenuOpensLeft
-      ? "rounded-l-lg rounded-r-none border-r-0"
-      : "rounded-r-lg rounded-l-none border-l-0",
+      ? "rounded-l-xl rounded-r-none border-r-0"
+      : "rounded-r-xl rounded-l-none border-l-0",
     sheetPanelClass,
     "max-md:order-2 max-md:border-t max-md:border-divider-primary",
   );
 
   const categoryPanelClass = cn(
-    "min-w-[180px] border border-divider-primary bg-background-primary shadow-raise1",
+    "min-w-[180px] border border-divider-primary bg-background-primary shadow-raise2",
     showSubmenuPanel
       ? submenuOpensLeft
-        ? "rounded-r-lg rounded-l-none"
-        : "rounded-l-lg rounded-r-none"
-      : "rounded-lg",
+        ? "rounded-r-xl rounded-l-none"
+        : "rounded-l-xl rounded-r-none"
+      : "rounded-xl",
     sheetPanelClass,
   );
 
@@ -388,7 +388,7 @@ export function FilterDropdown({
             {Icon && <Icon className="h-4 w-4 shrink-0" />}
             <span
               className={cn(
-                "text-caption-2",
+                "text-caption-2 max-md:text-body",
                 labelStyle ? undefined : "text-display-on-light-primary",
               )}
               style={labelStyle}
@@ -469,7 +469,7 @@ export function FilterDropdown({
                   <div className="-mx-1 my-1 border-t border-divider-primary" />
                 )}
                 <div className={cn(rowClass, "hover:bg-transparent")}>
-                  <span className="text-caption-2 text-display-on-light-primary">
+                  <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                     {row.label}
                   </span>
                   <Switch
@@ -493,7 +493,7 @@ export function FilterDropdown({
                   </div>
                 ) : null}
                 {row.options.length === 0 ? (
-                  <p className="px-2.5 py-2 text-caption-2 text-grey-500">
+                  <p className="px-2.5 py-2 text-caption-2 text-grey-500 max-md:text-body">
                     No options
                   </p>
                 ) : (
@@ -528,7 +528,7 @@ export function FilterDropdown({
                   activeSubmenuId === row.id && "bg-grey-100",
                 )}
               >
-                <span className="text-caption-2 text-display-on-light-primary">
+                <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                   {row.label}
                 </span>
                 <ChevronIcon
@@ -547,7 +547,7 @@ export function FilterDropdown({
         {showResetAll && (
           <div className="-mx-1 mt-1 border-t border-divider-primary px-1 pt-1">
             <button type="button" onClick={onResetAll} className={cn(rowClass)}>
-              <span className="text-caption-2 text-display-on-light-primary">
+              <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                 {resetAllLabel}
               </span>
             </button>
@@ -580,7 +580,7 @@ export function FilterDropdown({
         <div className={scrollClass}>
           {view.kind === "folders" ? (
             view.items.length === 0 ? (
-              <p className="px-2.5 py-2 text-caption-2 text-grey-500">No options</p>
+              <p className="px-2.5 py-2 text-caption-2 text-grey-500 max-md:text-body">No options</p>
             ) : (
               view.items.map((item) => (
                 <button
@@ -589,7 +589,7 @@ export function FilterDropdown({
                   onClick={() => setNavPath((p) => [...p, item.id])}
                   className={rowClass}
                 >
-                  <span className="text-caption-2 text-display-on-light-primary">
+                  <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                     {item.label}
                   </span>
                   <ChevronIcon
@@ -603,7 +603,7 @@ export function FilterDropdown({
           ) : view.kind === "custom" ? (
             <div className="p-4">{view.render()}</div>
           ) : view.options.length === 0 ? (
-            <p className="px-2.5 py-2 text-caption-2 text-grey-500">No options</p>
+            <p className="px-2.5 py-2 text-caption-2 text-grey-500 max-md:text-body">No options</p>
           ) : (
             renderOptionButtons(
               view.selectionKey,
