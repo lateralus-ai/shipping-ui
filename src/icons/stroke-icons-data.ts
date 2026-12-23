@@ -23,6 +23,24 @@ import type { StrokeIconOptions } from "./createStrokeIcon";
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 export const strokeIconsData = {
+  // An arrow into a tray. Replaces Figma's arrow on a bare line.
+  download: {
+    name: "DownloadIcon",
+    paths: [
+      "M12 15V3",
+      "m7 10 5 5 5-5",
+      "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+    ],
+  },
+  // Download, turned over.
+  upload: {
+    name: "UploadIcon",
+    paths: [
+      "M12 3v12",
+      "m17 8-5-5-5 5",
+      "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
+    ],
+  },
   // Two bubbles, so a chat is not mistaken for a comment. Replaces Figma's
   // single bubble (`iconsData.chat`).
   chat: {
