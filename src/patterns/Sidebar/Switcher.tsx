@@ -25,10 +25,10 @@ const SwitcherTab = ({
   onSelect?: (chief: Chief) => void;
 }) => {
   const tabClassName = cn(
-    "box-border flex h-[34px] flex-1 items-center gap-[2px] rounded-[4px] py-2 pl-[14px] pr-4",
+    "box-border flex h-[34px] flex-auto items-center justify-center gap-[2px] rounded-[4px] px-1.5 py-2",
     active
       ? "bg-background-primary text-display-on-light-primary shadow-[0_1px_1px_rgba(0,0,0,0.06)]"
-      : "text-display-on-light-quaternary",
+      : "text-display-on-light-tertiary",
     onSelect && !active && "cursor-pointer hover:text-display-on-light-secondary",
   );
 
@@ -40,12 +40,12 @@ const SwitcherTab = ({
           active && "bg-background-primary",
         )}
       >
-        <Logo chief={tabChief} muted={!active} className="size-[18px]" />
+        <Logo chief={tabChief} muted={!active} className={cn("size-[18px]", !active && "text-display-on-light-tertiary")} />
       </div>
       <span
         className={cn(
-          "truncate text-[11px] uppercase leading-4 tracking-normal",
-          active ? "text-display-on-light-primary" : "text-display-on-light-quaternary",
+          "truncate text-footnote uppercase leading-4 tracking-normal",
+          active ? "text-display-on-light-primary" : "text-display-on-light-tertiary",
         )}
       >
         {chiefLabels[tabChief]}

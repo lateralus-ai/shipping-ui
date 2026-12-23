@@ -21,6 +21,6 @@ export const Reference = ({
   >
     <BookIcon className="size-3.5 shrink-0" />
     <span className="truncate">{title}</span>
-    {page && <span className="text-display-on-light-quaternary">{page}</span>}
+    {page && <span className="text-display-on-light-tertiary">{page}</span>}
   </button>
 );
