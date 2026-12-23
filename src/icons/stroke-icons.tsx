@@ -1,7 +1,8 @@
 import { createStrokeIcon } from "./createStrokeIcon";
 import { strokeIconsData } from "./stroke-icons-data";
 
-export const ChatIcon = createStrokeIcon(strokeIconsData.chat);
+export const DownloadIcon = createStrokeIcon(strokeIconsData.download);
+export const UploadIcon = createStrokeIcon(strokeIconsData.upload);
 export const CaseIcon = createStrokeIcon(strokeIconsData.case);
 export const DryDockIcon = createStrokeIcon(strokeIconsData.dryDock);
 export const SaveIcon = createStrokeIcon(strokeIconsData.save);
