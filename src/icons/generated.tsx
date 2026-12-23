@@ -15,6 +15,7 @@ export const HeartIcon = createIcon(iconsData.heart);
 export const ClearIcon = createIcon(iconsData.clear);
 export const AnalyticsIcon = createIcon(iconsData.analytics);
 export const TrashIcon = createIcon(iconsData.trash);
+export const ChatIcon = createIcon(adjustedIconsData.chat);
 export const ChatProIcon = createIcon(iconsData.chatPro);
 export const FiltersIcon = createIcon(iconsData.filters);
 export const PenIcon = createIcon(iconsData.pen);

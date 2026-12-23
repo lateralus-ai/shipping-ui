@@ -5,7 +5,7 @@ import type { StrokeIconOptions } from "./createStrokeIcon";
  * Written by hand, unlike `icons-data.ts`: extracting from Figma never
  * touches this file.
  *
- * Every drawing but `chat`, `case` and `dryDock` is from Lucide 0.482.0
+ * Every drawing but `case` and `dryDock` is from Lucide 0.482.0
  * (https://lucide.dev), under the ISC License:
  *
  * Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
@@ -39,15 +39,6 @@ export const strokeIconsData = {
       "M12 3v12",
       "m17 8-5-5-5 5",
       "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4",
-    ],
-  },
-  // Two bubbles, so a chat is not mistaken for a comment. Replaces Figma's
-  // single bubble (`iconsData.chat`).
-  chat: {
-    name: "ChatIcon",
-    paths: [
-      "M15.87 7.66A7 7 0 1 0 2.9 12.4L2 16h5.7",
-      "M21 18.3A5.5 5.5 0 1 0 16 21.5h5.9z",
     ],
   },
   case: {

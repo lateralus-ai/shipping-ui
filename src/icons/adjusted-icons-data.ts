@@ -22,6 +22,8 @@ export const adjustedIconsData = {
     outline: { large: iconsData.send.outline.large },
     filled: { large: iconsData.send.filled.large },
   },
+  // A chat is a person and the AI: the bubble with the sparkle.
+  chat: { ...iconsData.chatPro, name: "ChatIcon" },
   // Figma's Activity bubble. Activity itself is a bell.
   comment: { ...iconsData.activity, name: "CommentIcon" },
   // Figma's Undo is a dashed circle, which reads as starting over.
