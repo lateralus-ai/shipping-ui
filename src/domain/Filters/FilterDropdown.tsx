@@ -252,10 +252,10 @@ export type FilterDropdownProps = {
   className?: string;
 };
 
-const scrollClass = "py-2 overflow-y-auto overscroll-y-contain flex-1 min-h-0";
+const scrollClass = "p-1 overflow-y-auto overscroll-y-contain flex-1 min-h-0";
 
 const rowClass =
-  "w-full flex items-center justify-between gap-4 px-4 py-2 text-left transition-colors hover:bg-grey-50 max-md:min-h-12";
+  "w-full flex min-h-9 items-center justify-between gap-4 rounded-lg px-2.5 py-1.5 text-left transition-colors hover:bg-grey-100 max-md:min-h-12";
 
 /*
  * On a phone the popover is a bottom sheet (`menuSheet.ts`), its two panels
@@ -310,21 +310,21 @@ export function FilterDropdown({
   const resetNav = () => setNavPath([]);
 
   const submenuPanelClass = cn(
-    "bg-background-primary max-h-[min(28rem,calc(100dvh-8rem))] min-w-[200px] max-w-[min(28rem,calc(100vw-2rem))] flex flex-col overflow-hidden border border-divider-primary shadow-raise1",
+    "bg-background-primary max-h-[min(28rem,calc(100dvh-8rem))] min-w-[200px] max-w-[min(28rem,calc(100vw-2rem))] flex flex-col overflow-hidden border border-divider-primary shadow-raise2",
     submenuOpensLeft
-      ? "rounded-l-lg rounded-r-none border-r-0"
-      : "rounded-r-lg rounded-l-none border-l-0",
+      ? "rounded-l-xl rounded-r-none border-r-0"
+      : "rounded-r-xl rounded-l-none border-l-0",
     sheetPanelClass,
     "max-md:order-2 max-md:border-t max-md:border-divider-primary",
   );
 
   const categoryPanelClass = cn(
-    "min-w-[180px] border border-divider-primary bg-background-primary shadow-raise1",
+    "min-w-[180px] border border-divider-primary bg-background-primary shadow-raise2",
     showSubmenuPanel
       ? submenuOpensLeft
-        ? "rounded-r-lg rounded-l-none"
-        : "rounded-l-lg rounded-r-none"
-      : "rounded-lg",
+        ? "rounded-r-xl rounded-l-none"
+        : "rounded-l-xl rounded-r-none"
+      : "rounded-xl",
     sheetPanelClass,
   );
 
@@ -380,7 +380,7 @@ export function FilterDropdown({
             // Indented under its heading. Padding rather than margin so the
             // hover and selected background still span the full row — a
             // margin would inset the highlight too and leave it floating.
-            option.group && "pl-9",
+            option.group && "pl-7",
             selected && "bg-grey-100",
           )}
         >
@@ -388,7 +388,7 @@ export function FilterDropdown({
             {Icon && <Icon className="h-4 w-4 shrink-0" />}
             <span
               className={cn(
-                "text-body",
+                "text-caption-2 max-md:text-body",
                 labelStyle ? undefined : "text-display-on-light-primary",
               )}
               style={labelStyle}
@@ -440,7 +440,7 @@ export function FilterDropdown({
               // `presentation`, because a caption that cannot be chosen would
               // otherwise be announced as a choice.
               role="presentation"
-              className={cn("px-4 pb-1 pt-1", headingText, headingGap)}
+              className={cn("px-2.5 pb-1 pt-1", headingText, headingGap)}
             >
               {groupHeading}
             </div>
@@ -453,7 +453,7 @@ export function FilterDropdown({
 
   const categoryPanel = (
     <div className={categoryPanelClass}>
-      <div className="py-2">
+      <div className="p-1">
         {categoryRows.map((row, index) => {
           const prev = index > 0 ? categoryRows[index - 1] : null;
           const showDividerBefore =
@@ -466,10 +466,10 @@ export function FilterDropdown({
             return (
               <div key={row.id}>
                 {showDividerBefore && (
-                  <div className="my-2 border-t border-divider-primary" />
+                  <div className="-mx-1 my-1 border-t border-divider-primary" />
                 )}
                 <div className={cn(rowClass, "hover:bg-transparent")}>
-                  <span className="text-body text-display-on-light-primary">
+                  <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                     {row.label}
                   </span>
                   <Switch
@@ -485,15 +485,15 @@ export function FilterDropdown({
             return (
               <div key={row.id}>
                 {showDividerBefore && (
-                  <div className="my-2 border-t border-divider-primary" />
+                  <div className="-mx-1 my-1 border-t border-divider-primary" />
                 )}
                 {row.title ? (
-                  <div className="px-4 pb-1 pt-1 text-caption-2 text-display-on-light-secondary">
+                  <div className="px-2.5 pb-1 pt-1 text-caption-2 text-display-on-light-secondary">
                     {row.title}
                   </div>
                 ) : null}
                 {row.options.length === 0 ? (
-                  <p className="px-4 py-2 text-body text-grey-500">
+                  <p className="px-2.5 py-2 text-caption-2 text-grey-500 max-md:text-body">
                     No options
                   </p>
                 ) : (
@@ -510,7 +510,7 @@ export function FilterDropdown({
           return (
             <div key={row.id}>
               {showDividerBefore && (
-                <div className="my-2 border-t border-divider-primary" />
+                <div className="-mx-1 my-1 border-t border-divider-primary" />
               )}
               <button
                 type="button"
@@ -525,10 +525,10 @@ export function FilterDropdown({
                 }}
                 className={cn(
                   rowClass,
-                  activeSubmenuId === row.id && "bg-grey-50",
+                  activeSubmenuId === row.id && "bg-grey-100",
                 )}
               >
-                <span className="text-body text-display-on-light-primary">
+                <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                   {row.label}
                 </span>
                 <ChevronIcon
@@ -545,9 +545,9 @@ export function FilterDropdown({
         })}
 
         {showResetAll && (
-          <div className="mt-2 border-t border-divider-primary pt-2">
+          <div className="-mx-1 mt-1 border-t border-divider-primary px-1 pt-1">
             <button type="button" onClick={onResetAll} className={cn(rowClass)}>
-              <span className="text-body text-display-on-light-primary">
+              <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                 {resetAllLabel}
               </span>
             </button>
@@ -573,14 +573,14 @@ export function FilterDropdown({
           </div>
         )}
         {view.trail.length > 0 && (
-          <div className="flex-shrink-0 truncate px-4 pb-1 pt-2 text-footnote text-grey-500">
+          <div className="flex-shrink-0 truncate px-2.5 pb-1 pt-2 text-footnote text-grey-500">
             {view.trail.join(" › ")}
           </div>
         )}
         <div className={scrollClass}>
           {view.kind === "folders" ? (
             view.items.length === 0 ? (
-              <p className="px-4 py-2 text-body text-grey-500">No options</p>
+              <p className="px-2.5 py-2 text-caption-2 text-grey-500 max-md:text-body">No options</p>
             ) : (
               view.items.map((item) => (
                 <button
@@ -589,7 +589,7 @@ export function FilterDropdown({
                   onClick={() => setNavPath((p) => [...p, item.id])}
                   className={rowClass}
                 >
-                  <span className="text-body text-display-on-light-primary">
+                  <span className="text-caption-2 text-display-on-light-primary max-md:text-body">
                     {item.label}
                   </span>
                   <ChevronIcon
@@ -603,7 +603,7 @@ export function FilterDropdown({
           ) : view.kind === "custom" ? (
             <div className="p-4">{view.render()}</div>
           ) : view.options.length === 0 ? (
-            <p className="px-4 py-2 text-body text-grey-500">No options</p>
+            <p className="px-2.5 py-2 text-caption-2 text-grey-500 max-md:text-body">No options</p>
           ) : (
             renderOptionButtons(
               view.selectionKey,
