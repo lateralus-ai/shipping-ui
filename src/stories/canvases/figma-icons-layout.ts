@@ -1,5 +1,5 @@
 import type { ArrowDirection, ChevronDirection, IconSize } from "../../icons/types";
-import type { IconName } from "../../icons/Icon";
+import type { IconDataName } from "../../icons/icons-data";
 
 /** Figma Icons > Content area — 710×1833, 24px padding inside dashed frames */
 export const FIGMA_ICONS_CONTENT = {
@@ -18,7 +18,7 @@ export const FIGMA_ICON_RENDER_OFFSET = { x: -1, y: -1 } as const;
 
 type IconSlot = {
   kind: "icon";
-  name: IconName;
+  name: IconDataName;
   size: IconSize;
   filled?: boolean;
   variant?: string;
@@ -51,7 +51,7 @@ export type IconFrameLayout = {
 };
 
 const L = (
-  name: IconName,
+  name: IconDataName,
   size: IconSize,
   x: number,
   y: number,
@@ -67,21 +67,21 @@ const L = (
   y,
 });
 
-const outlinePair = (name: IconName): IconSlot[] => [
+const outlinePair = (name: IconDataName): IconSlot[] => [
   L(name, "large", 24, 24),
   L(name, "small", 72, 28),
 ];
 
-const filledPair = (name: IconName): IconSlot[] => [
+const filledPair = (name: IconDataName): IconSlot[] => [
   L(name, "large", 24, 24),
   L(name, "large", 72, 24, true),
   L(name, "small", 120, 28),
   L(name, "small", 160, 28, true),
 ];
 
-const smallOnly = (name: IconName): IconSlot[] => [L(name, "small", 24, 24)];
+const smallOnly = (name: IconDataName): IconSlot[] => [L(name, "small", 24, 24)];
 
-const largeOnly = (name: IconName): IconSlot[] => [L(name, "large", 24, 24)];
+const largeOnly = (name: IconDataName): IconSlot[] => [L(name, "large", 24, 24)];
 
 /**
  * Icon frames in Figma document order (top-to-bottom, left-to-right).
