@@ -53,7 +53,7 @@ export const Input = ({
         data-state={visualState}
         onChange={(event) => onChange?.(event.target.value)}
         className={cn(
-          "h-10 w-full rounded-control border px-3 text-body text-display-on-light-primary outline-none transition-colors placeholder:text-display-on-light-quaternary",
+          "h-10 w-full rounded-control border px-3 text-body text-display-on-light-primary outline-none transition-colors placeholder:text-display-on-light-tertiary",
           "hover:border-grey-300 focus:border-accent-on-light focus:ring-1 focus:ring-accent-on-light",
           "data-[state=hover]:border-grey-300",
           "data-[state=edit]:border-accent-on-light data-[state=edit]:ring-1 data-[state=edit]:ring-accent-on-light",

@@ -37,7 +37,7 @@ export const Task = ({
     <span
       className={cn(
         "text-caption-1 text-display-on-light-primary",
-        status === "completed" && "text-display-on-light-quaternary line-through",
+        status === "completed" && "text-display-on-light-tertiary line-through",
       )}
     >
       {label}

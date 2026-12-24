@@ -46,7 +46,7 @@ export const TaskRow = ({
       <span
         className={cn(
           "text-caption-1 text-display-on-light-primary",
-          strikethrough === "on" && "text-display-on-light-quaternary line-through",
+          strikethrough === "on" && "text-display-on-light-tertiary line-through",
           isAddMore && hover === "on" && "text-action-tertiary-on-idle",
         )}
       >

@@ -1,6 +1,12 @@
 import type { ComponentType, SVGProps } from "react";
-import { ArrowIcon, ChevronIcon, iconRegistry } from "../../icons";
-import type { IconProps } from "../../icons";
+import {
+  ArrowIcon,
+  ChevronIcon,
+  createIcon,
+  iconsData,
+  type IconDataName,
+  type IconProps,
+} from "../../icons";
 import { FigmaContent, FigmaPage } from "../_layout";
 import { FIGMA_WIDTHS } from "./figma-widths";
 import {
@@ -11,6 +17,14 @@ import {
   FIGMA_ICON_RENDER_OFFSET,
   type IconFrameSlot,
 } from "./figma-icons-layout";
+
+/**
+ * The icons as Figma has them, for the comparison with its baseline: the
+ * exported ones are not all the same (`adjusted-icons-data.ts`).
+ */
+const figmaIcons = Object.fromEntries(
+  Object.entries(iconsData).map(([name, data]) => [name, createIcon(data)]),
+) as unknown as Record<IconDataName, ComponentType<IconProps & SVGProps<SVGSVGElement>>>;
 
 const renderSlot = (slot: IconFrameSlot, key: string) => {
   if (slot.kind === "arrow") {
@@ -35,9 +49,7 @@ const renderSlot = (slot: IconFrameSlot, key: string) => {
     );
   }
 
-  const IconComponent = iconRegistry[slot.name] as ComponentType<
-    IconProps & SVGProps<SVGSVGElement>
-  >;
+  const IconComponent = figmaIcons[slot.name];
 
   return (
     <IconComponent

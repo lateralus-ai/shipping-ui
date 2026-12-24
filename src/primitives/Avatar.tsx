@@ -13,8 +13,8 @@ export type AvatarProps = {
 const sizeStyles: Record<AvatarSize, string> = {
   32: "size-8 text-caption-2-em",
   24: "size-6 text-footnote-em",
-  18: "size-[18px] text-[10px] font-medium leading-none",
-  16: "size-4 text-[9px] font-medium leading-none",
+  18: "size-[18px] text-[11px] font-medium leading-none",
+  16: "size-4 text-[11px] font-medium leading-none",
 };
 
 const chiefStyles: Record<ChiefType, string> = {
@@ -66,6 +66,6 @@ export const Avatar = ({ chief, size = 32, initials, className }: AvatarProps) =
   >
     {chief === "technical" && <TechnicalIcon size={size} />}
     {chief === "compliance" && <ComplianceIcon size={size} />}
-    {chief === "initials" && (initials?.slice(0, 2).toUpperCase() ?? "AC")}
+    {chief === "initials" && (initials ?? "AC").slice(0, size === 16 ? 1 : 2).toUpperCase()}
   </span>
 );

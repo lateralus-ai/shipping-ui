@@ -1,7 +1,7 @@
 import { Document, type DocumentProps, Page, pdfjs } from "react-pdf";
-import { ModalPanel } from "../ModalPanel";
+import { FileHeader } from "../FileHeader";
 import { IconButton } from "../../primitives/IconButton";
-import { ChevronIcon, MinusIcon, PlusIcon, ExpandIcon } from "../../icons";
+import { ChevronIcon, ClearIcon, ExternalLinkIcon, MinusIcon, PlusIcon } from "../../icons";
 import { cn } from "../../utils/cn";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
@@ -135,17 +135,22 @@ export const PdfViewer = ({
     window.open(src, "_blank", "noopener,noreferrer");
   };
 
-  const rightButtons = (
-    <IconButton hierarchy="quaternary" size="small" aria-label="Open in new tab" onClick={handleOpen}>
-      <ExpandIcon size="small" />
-    </IconButton>
-  );
-
   return (
     <div className={cn("flex h-full flex-col rounded-t-lg shadow-raise2", className)}>
-      <ModalPanel.Header onClose={onClose} right={rightButtons}>
-        {title}
-      </ModalPanel.Header>
+      <FileHeader
+        name={title}
+        className="rounded-t-lg"
+        actions={
+          <IconButton hierarchy="quaternary" size="small" aria-label="Open in new tab" onClick={handleOpen}>
+            <ExternalLinkIcon size="small" />
+          </IconButton>
+        }
+        close={
+          <IconButton hierarchy="quaternary" size="small" aria-label="Close" onClick={onClose}>
+            <ClearIcon size="small" />
+          </IconButton>
+        }
+      />
 
       <div className="flex min-h-0 grow flex-col overflow-hidden shadow">
         {/* `m-auto` (not justify/items-center) centers the page while keeping its
