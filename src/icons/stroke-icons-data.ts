@@ -1,7 +1,8 @@
 import type { StrokeIconOptions } from "./createStrokeIcon";
 
 /**
- * Icons the Figma set has no drawing for (or not the one we use), as strokes on a 24px grid.
+ * Icons the Figma set has no drawing for (or not the one we use), as
+ * strokes on a 24px grid.
  * Written by hand, unlike `icons-data.ts`: extracting from Figma never
  * touches this file.
  *
