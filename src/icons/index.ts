@@ -11,6 +11,11 @@ export type { IconDataEntry, IconDataName } from "./icons-data";
 
 export * from "./generated";
 
+export { createStrokeIcon } from "./createStrokeIcon";
+export type { StrokeIconOptions } from "./createStrokeIcon";
+export { strokeIconsData } from "./stroke-icons-data";
+export * from "./stroke-icons";
+
 export { Icon, iconRegistry } from "./Icon";
 export type { IconName, IconRegistryProps } from "./Icon";
 

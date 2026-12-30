@@ -45,7 +45,7 @@ Most icons are a single component backed by one entry in `src/icons/icons-data.t
 | `size` | `IconSize` | Selects which SVG path to render |
 | `filled` | `boolean` | `outline` vs `filled` path set (when the icon has both) |
 
-`createIcon` (`src/icons/createIcon.tsx`) picks the path from `outline` or `filled` using the `size` key. If a size is missing from the data, the component returns `null`.
+`createIcon` (`src/icons/createIcon.tsx`) picks the path from `outline` or `filled` using the `size` key. If a size is missing from the data, the nearest one is scaled to it (`resolveSize.ts`).
 
 ### Size names (source of truth: `src/icons/types.ts`)
 

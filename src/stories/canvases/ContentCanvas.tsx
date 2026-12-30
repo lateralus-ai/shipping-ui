@@ -2,6 +2,7 @@ import { Badge, Button, IconButton, Avatar } from "../../primitives";
 import {
   EmptyState,
   Entry,
+  FileHeader,
   Header,
   PageHeader,
   ScrollableList,
@@ -11,7 +12,16 @@ import {
   TabsList,
   TabsTrigger,
 } from "../../components";
-import { FormsIcon, MoreIcon, ShipIcon, TickIcon } from "../../icons";
+import {
+  ClearIcon,
+  DocumentIcon,
+  DownloadIcon,
+  FormsIcon,
+  LinkIcon,
+  MoreIcon,
+  ShipIcon,
+  TickIcon,
+} from "../../icons";
 import { WorkflowsIllustration } from "../../illustrations";
 import {
   FigmaContent,
@@ -21,6 +31,35 @@ import {
   FigmaVariant,
 } from "../_layout";
 import { FIGMA_WIDTHS } from "./figma-widths";
+
+const fileClose = (
+  <IconButton hierarchy="quaternary" size="small" aria-label="Close">
+    <ClearIcon size="small" />
+  </IconButton>
+);
+
+const fileHeader = (
+  <FileHeader
+    icon={
+      <span className="grid size-7 place-items-center rounded-control bg-blue-50 text-blue-600">
+        <DocumentIcon size="small" />
+      </span>
+    }
+    name="Ballast tank risk assessment.docx"
+    note={<span className="truncate">Word Document · Saved</span>}
+    actions={
+      <>
+        <IconButton hierarchy="quaternary" size="small" aria-label="Copy Link">
+          <LinkIcon size="small" />
+        </IconButton>
+        <IconButton hierarchy="quaternary" size="small" aria-label="Download">
+          <DownloadIcon size="small" />
+        </IconButton>
+      </>
+    }
+    close={fileClose}
+  />
+);
 
 const demoActions = (
   <>
@@ -260,6 +299,22 @@ export const ContentCanvas = () => (
                   ))}
                 </PageHeader.Body>
               </PageHeader.Shell>
+            </div>
+          </FigmaVariant>
+        </div>
+      </FigmaSection>
+
+      <FigmaSection label="FileHeader">
+        <div className="space-y-8">
+          <FigmaVariant label="A file that is edited">
+            <div className="w-[640px] max-w-full">{fileHeader}</div>
+          </FigmaVariant>
+          <FigmaVariant label="Phone">
+            <div className="w-[360px] max-w-full">{fileHeader}</div>
+          </FigmaVariant>
+          <FigmaVariant label="Name and close alone">
+            <div className="w-[640px] max-w-full">
+              <FileHeader name="Vetting summary" close={fileClose} />
             </div>
           </FigmaVariant>
         </div>

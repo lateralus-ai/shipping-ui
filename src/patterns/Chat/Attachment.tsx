@@ -21,7 +21,7 @@ export const Attachment = ({
     <FileIcon className="size-5 shrink-0 text-display-on-light-tertiary" />
     <div className="min-w-0">
       <p className="truncate text-caption-2-em text-display-on-light-primary">{name}</p>
-      <p className="text-footnote text-display-on-light-quaternary">{size}</p>
+      <p className="text-footnote text-display-on-light-tertiary">{size}</p>
     </div>
   </div>
 );

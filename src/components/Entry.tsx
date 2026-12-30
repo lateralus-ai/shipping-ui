@@ -106,7 +106,7 @@ export const Entry = ({
             </span>
           )}
           {meta != null && typeof count !== "number" && (
-            <span className="shrink-0 text-footnote text-display-on-light-quaternary">
+            <span className="shrink-0 text-footnote text-display-on-light-tertiary">
               {meta}
             </span>
           )}

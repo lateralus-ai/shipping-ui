@@ -51,7 +51,7 @@ export const ReportInput = ({
         data-state={state}
         onChange={(event) => onChange?.(event.target.value)}
         className={cn(
-          "min-h-[96px] w-full resize-y rounded-control border px-3 py-2 text-body text-display-on-light-primary outline-none transition-colors placeholder:text-display-on-light-quaternary",
+          "min-h-[96px] w-full resize-y rounded-control border px-3 py-2 text-body text-display-on-light-primary outline-none transition-colors placeholder:text-display-on-light-tertiary",
           "hover:border-grey-300 focus:border-accent-on-light focus:ring-1 focus:ring-accent-on-light",
           "data-[state=hover]:border-grey-300",
           "data-[state=edit]:border-accent-on-light data-[state=edit]:ring-1 data-[state=edit]:ring-accent-on-light",

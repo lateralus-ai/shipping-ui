@@ -1,5 +1,6 @@
 import { forwardRef, type SVGProps } from "react";
 import { cn } from "../utils/cn";
+import { resolveSize } from "./resolveSize";
 import { ICON_BOX, type IconProps, type IconSize } from "./types";
 
 export type IconShape = {
@@ -36,7 +37,7 @@ export type CreateIconOptions = {
 const normalizeShapes = (entry: IconPathEntry): IconShape[] =>
   Array.isArray(entry) ? entry : [entry];
 
-const renderShape = (shape: IconShape, index: number) => {
+const renderShape = (shape: IconShape, index: number, thicken: number) => {
   const fill = shape.fill ?? (shape.type === "rect" ? "none" : "currentColor");
   const stroke = shape.stroke ?? "currentColor";
 
@@ -58,6 +59,8 @@ const renderShape = (shape: IconShape, index: number) => {
   }
 
   const useStroke = shape.strokeWidth !== undefined;
+  const thickenStroke = thicken > 0 ? fill : undefined;
+  const thickenWidth = thicken > 0 ? thicken : undefined;
 
   return (
     <path
@@ -65,8 +68,8 @@ const renderShape = (shape: IconShape, index: number) => {
       d={shape.d}
       fillRule={shape.fillRule}
       fill={useStroke ? "none" : fill}
-      stroke={useStroke ? stroke : undefined}
-      strokeWidth={shape.strokeWidth}
+      stroke={useStroke ? stroke : thickenStroke}
+      strokeWidth={shape.strokeWidth ?? thickenWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       opacity={shape.opacity}
@@ -86,24 +89,26 @@ export const createIcon = ({ name, outline, filled, variants }: CreateIconOption
         : isFilled && filled
           ? filled
           : outline;
-      const entry = paths?.[size];
+      const drawing = resolveSize<IconPathEntry>(paths, size);
 
-      if (!entry) return null;
+      if (!drawing) return null;
 
-      const shapes = normalizeShapes(entry);
+      const shapes = normalizeShapes(drawing.entry);
 
       return (
         <svg
           ref={ref}
           width={box}
           height={box}
-          viewBox={`0 0 ${box} ${box}`}
+          viewBox={drawing.viewBox}
           fill="none"
           className={cn("shrink-0", className)}
           aria-hidden={props["aria-label"] ? undefined : true}
           {...props}
         >
-          {shapes.map(renderShape)}
+          {shapes.map((shape, index) =>
+            renderShape(shape, index, drawing.thicken),
+          )}
         </svg>
       );
     },

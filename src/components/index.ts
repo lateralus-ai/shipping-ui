@@ -18,6 +18,7 @@ export {
   type TabsAppearance,
 } from "./Tabs";
 export { Header, type HeaderProps, type HeaderVariant } from "./Header";
+export { FileHeader, type FileHeaderProps } from "./FileHeader";
 export {
   PageHeader,
   type PageHeaderProps,

@@ -29,7 +29,7 @@ export const NewChat = ({
   const link = (
     <a
       href={href}
-      aria-label="New chat"
+      aria-label="New Chat"
       onClick={onNavigate}
       className={cn(
         "box-border flex w-full flex-col rounded-control p-2 text-display-on-light-primary",
@@ -54,7 +54,7 @@ export const NewChat = ({
         />
         {!collapsed && (
           <span className="min-w-0 flex-1 truncate text-left text-caption-2 tracking-[0.01em]">
-            New chat
+            New Chat
           </span>
         )}
       </span>
@@ -64,7 +64,7 @@ export const NewChat = ({
   if (presentation || !collapsed) return link;
 
   return (
-    <Tooltip content="New chat" side="right" className="w-full">
+    <Tooltip content="New Chat" side="right" className="w-full">
       {link}
     </Tooltip>
   );

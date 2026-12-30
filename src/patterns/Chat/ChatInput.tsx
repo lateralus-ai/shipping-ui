@@ -24,7 +24,7 @@ export const ChatInput = ({
     <textarea
       rows={1}
       placeholder={placeholder}
-      className="max-h-32 min-h-6 flex-1 resize-none bg-transparent text-body text-display-on-light-primary placeholder:text-display-on-light-quaternary focus:outline-none"
+      className="max-h-32 min-h-6 flex-1 resize-none bg-transparent text-body text-display-on-light-primary placeholder:text-display-on-light-tertiary focus:outline-none"
       aria-label="Message input"
     />
 
